@@ -282,11 +282,21 @@
       ${html}
     `;
 
-    $("#demo-exit")?.addEventListener("click",()=>location.reload());
+$("#demo-exit")?.addEventListener("click", exitDemo);
   }
+function exitDemo() {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("demo");
+  window.history.replaceState({}, "", url);
+  window.location.reload();
+}
 
   function startDemo() {
-    demoActive = true;
+  demoActive = true;
+
+  const demoURL = new URL(window.location.href);
+  demoURL.searchParams.set("demo", "1");
+  window.history.replaceState({}, "", demoURL);
 
     const auth = $("#auth-screen");
     if (auth) auth.style.display = "none";
@@ -306,7 +316,7 @@
       `;
     }
 
-    $("#demo-logout")?.addEventListener("click",()=>location.reload());
+   $("#demo-logout")?.addEventListener("click", exitDemo);
 
     const indicator = $(".demo");
     if (indicator) {
@@ -344,7 +354,12 @@
     form.insertAdjacentElement("afterend",button);
   }
 
-  const observer = new MutationObserver(injectButton);
-  observer.observe(document.body,{childList:true,subtree:true});
-  injectButton();
+ const observer = new MutationObserver(injectButton);
+observer.observe(document.body,{childList:true,subtree:true});
+injectButton();
+
+// AUTO START DEMO VIA URL
+if (new URLSearchParams(window.location.search).get("demo") === "1") {
+  startDemo();
+}
 })();
