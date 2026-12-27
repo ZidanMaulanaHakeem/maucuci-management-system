@@ -1,0 +1,151 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Maucuci Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div class="shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <img src="assets/images/maucuci-logo.webp" alt="Maucuci Logo">
+        <div>
+          <b>MAUCUCI</b>
+          <small>Management System</small>
+        </div>
+      </div>
+
+      <p class="section">WORKSPACE</p>
+
+      <nav>
+        <button class="nav active" data-page="dashboard">
+          ▦　Dashboard
+        </button>
+
+        <p class="section">OPERASIONAL</p>
+
+        <button class="nav" data-page="orders">
+          ▤　Shoe Orders <span id="count">8</span>
+        </button>
+
+        <button class="nav" data-page="customers">
+          ♙　Customers
+        </button>
+
+        <button class="nav" data-page="pickup">
+          ↗　Pickup & Delivery
+        </button>
+
+        <button class="nav" data-page="treatments">
+          ✧　Treatments
+        </button>
+
+        <p class="section">MANAJEMEN</p>
+
+        <button class="nav" data-page="employees">
+          ♧　Employees & Payroll
+        </button>
+
+        <button class="nav" data-page="payments">
+          ＄　Payments
+        </button>
+
+        <button class="nav" data-page="expenses">
+          ⇩　Expenses
+        </button>
+
+        <p class="section">ANALISIS</p>
+
+        <button class="nav" data-page="reports">
+          ▥　Reports
+        </button>
+
+        <button class="nav" data-page="settings">
+          ⚙　Settings
+        </button>
+      </nav>
+
+      <!-- SIDEBAR BOTTOM -->
+      <div class="sidebottom">
+
+        <div class="demo">
+          <i></i>
+          <div>
+            <b>Live Workspace</b>
+            <small>Connected to Supabase</small>
+          </div>
+        </div>
+
+        <!-- USER PROFILE + LOGOUT -->
+        <div class="profile" id="user-profile">
+
+          <div class="avatar" id="user-avatar">ZM</div>
+
+          <div class="profile-meta">
+            <b id="user-name">Administrator</b>
+            <small id="user-role">Maucuci Team</small>
+          </div>
+
+          <button
+            class="logout-btn"
+            id="logout-btn"
+            type="button"
+            title="Logout"
+            aria-label="Logout">
+            ↪
+          </button>
+
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+      <header>
+        <button id="menu" class="mobile">☰</button>
+
+        <div>
+          Workspace　/　
+          <b id="crumb">Dashboard</b>
+        </div>
+
+        <label>● Admin · Live</label>
+      </header>
+
+      <section id="content"></section>
+
+      <footer>
+        © 2026 Maucuci · Your No. 1 Trusted Shoe Care Partner.
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- APPLICATION CONFIG -->
+  <script src="assets/js/config.js"></script>
+
+  <!-- APPLICATION LOGIC -->
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
