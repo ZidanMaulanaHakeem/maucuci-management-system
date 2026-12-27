@@ -998,7 +998,7 @@
   }
 
   async function init() {
-        // MOBILE SIDEBAR: berlaku untuk Admin, Employee, dan Demo
+         // MOBILE SIDEBAR CONTROLS
     const sidebar = document.getElementById("sidebar");
     const menu = document.getElementById("menu");
 
@@ -1010,27 +1010,46 @@
       document.body.appendChild(overlay);
     }
 
+    // Buat tombol X di dalam sidebar
+    let closeButton = document.querySelector(".sidebar-close");
+
+    if (!closeButton && sidebar) {
+      closeButton = document.createElement("button");
+      closeButton.type = "button";
+      closeButton.className = "sidebar-close";
+      closeButton.textContent = "×";
+      closeButton.setAttribute("aria-label", "Tutup menu");
+      sidebar.prepend(closeButton);
+    }
+
     const closeSidebar = () => {
       sidebar?.classList.remove("open");
       overlay?.classList.remove("active");
     };
 
+    const openSidebar = () => {
+      sidebar?.classList.add("open");
+      overlay?.classList.add("active");
+    };
+
     const toggleSidebar = () => {
-      const isOpen = sidebar?.classList.toggle("open");
-      overlay?.classList.toggle("active", Boolean(isOpen));
+      if (sidebar?.classList.contains("open")) {
+        closeSidebar();
+      } else {
+        openSidebar();
+      }
     };
 
     menu?.addEventListener("click", toggleSidebar);
+    closeButton?.addEventListener("click", closeSidebar);
     overlay.addEventListener("click", closeSidebar);
 
-    // Tutup sidebar setelah memilih menu
     document.addEventListener("click", event => {
       if (event.target.closest(".nav[data-page]")) {
         closeSidebar();
       }
     }, true);
 
-    // Tutup sidebar dengan tombol Escape
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeSidebar();
     });

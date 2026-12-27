@@ -968,3 +968,28 @@ footer {
     z-index: 5;
   }
 }
+
+/* SIDEBAR CLOSE BUTTON */
+.sidebar-close {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    color: var(--deep);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+  }
+}
