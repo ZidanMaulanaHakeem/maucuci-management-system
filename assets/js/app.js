@@ -998,6 +998,42 @@
   }
 
   async function init() {
+        // MOBILE SIDEBAR: berlaku untuk Admin, Employee, dan Demo
+    const sidebar = document.getElementById("sidebar");
+    const menu = document.getElementById("menu");
+
+    let overlay = document.querySelector(".sidebar-overlay");
+
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "sidebar-overlay";
+      document.body.appendChild(overlay);
+    }
+
+    const closeSidebar = () => {
+      sidebar?.classList.remove("open");
+      overlay?.classList.remove("active");
+    };
+
+    const toggleSidebar = () => {
+      const isOpen = sidebar?.classList.toggle("open");
+      overlay?.classList.toggle("active", Boolean(isOpen));
+    };
+
+    menu?.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", closeSidebar);
+
+    // Tutup sidebar setelah memilih menu
+    document.addEventListener("click", event => {
+      if (event.target.closest(".nav[data-page]")) {
+        closeSidebar();
+      }
+    }, true);
+
+    // Tutup sidebar dengan tombol Escape
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeSidebar();
+    });
     if (!window.supabase?.createClient) {
       showLogin("Library Supabase belum termuat. Periksa koneksi internet dan script CDN di index.html.");
       return;
@@ -1017,10 +1053,7 @@
       button.addEventListener("click", () => navigate(button.dataset.page));
     });
 
-    const menu = document.getElementById("menu");
-    menu?.addEventListener("click", () =>
-      document.getElementById("sidebar")?.classList.toggle("open")
-    );
+    
 
     const { data: { session }, error } = await supabaseClient.auth.getSession();
 

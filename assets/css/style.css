@@ -942,3 +942,29 @@ footer {
     padding: 25px 20px;
   }
 }
+/* MOBILE SIDEBAR OVERLAY */
+.sidebar-overlay {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 4;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .sidebar {
+    z-index: 5;
+  }
+}
